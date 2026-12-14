@@ -1,36 +1,33 @@
+// Shared by fastfetch and contact-me.txt.
+const contacts = [
+  ['email', 'seanks2004@gmail.com', 'mailto:seanks2004@gmail.com'],
+  ['github', 'sean-ks', 'https://github.com/sean-ks'],
+  ['linkedin', 'seanshiroma', 'https://linkedin.com/in/seanshiroma'],
+];
+
 // Everything the terminal can ls and cat: a string is a text file, an object a folder, { link } a binary file that open launches, { generated: 'novig' } the Novig stats.
 window.SITE = {
   user: 'guest',
   host: 'sean',
   home: '/home/guest',
 
-  fetch: [
-    ['Name', 'Sean Shiroma'],
-    ['Role', 'Software Engineer'],
-    ['Location', 'New York'],
-    ['School', 'Stony Brook University'],
-    ['Studying', 'Computer Science and Math'],
-  ],
+  fetch: ['Sean Shiroma', 'Software Engineer', 'New York', 'Stony Brook University', 'Computer Science'],
+  contacts,
 
   fs: {
     'about-me.txt':
-`Software engineer based in New York. Studying Computer Science and Math at Stony Brook University.
+`Software engineer based in New York. Studying Computer Science at Stony Brook University.
 
 My work spans full-stack development, trading systems, machine learning, cryptography, systems programming, distributed systems, and storage systems.
 
 Looking for a broad range of technical work, reach out to seanks2004@gmail.com.
 `,
 
-    'contact-me.txt':
-`email     sean@lbtrading.com
-github    https://github.com/sean-ks
-linkedin  https://linkedin.com/in/seanshiroma
-`,
+    'contact-me.txt': contacts.map(([label, , link]) => label.padEnd(10) + link.replace(/^mailto:/, '') + '\n').join(''),
 
     'education.txt':
 `Stony Brook University
 B.S. with Honors in Computer Science
-B.S. in Applied Mathematics and Statistics
 
 GPA  3.94 / 4.0
 

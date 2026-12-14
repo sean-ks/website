@@ -1,12 +1,13 @@
 // tmux's server, sessions, windows and pane trees (leaves {p, k}, splits {d, c, k}), attaching, detaching and logging in.
 import { el, scr } from './base.js';
-import { P, setP, server, setServer, client, setClient, plain, setPrefixArmed, setConfirmYes, liveFetch } from './state.js';
+import { P, setP, server, setServer, client, setClient, plain, setPrefixArmed, setConfirmYes } from './state.js';
 import { HOMEN } from './fs.js';
 import { L, welcome, renderPrompt } from './output.js';
 import { mkPane, draw } from './pane.js';
 import { geom, selectPane, markUsed, refresh, focusPane, mayFocus } from './screen.js';
 import { hidePanes } from './status.js';
-import { fastfetch, killLive } from './fastfetch.js';
+import { submit } from './shell.js';
+import { fastfetch } from './fastfetch.js';
 
 const MINW = 24, MINH = 5;
 export const recentSession = () => server && server.list.reduce((a, s) => s.used > a.used ? s : a);
@@ -54,7 +55,7 @@ export function splitWindow(w, h, cwd, a = w.act) {
   n.k = z - 1 - m.k;
   selectPane(p);
 }
-function gone(p) { if (liveFetch && liveFetch.p === p) killLive(); p.dead = true; p.el.remove(); }
+function gone(p) { p.dead = true; p.el.remove(); }
 export function killPane(p) {
   const w = p.w, n = p.n, up = n.up, i = w.list.indexOf(p);
   gone(p);
@@ -100,9 +101,11 @@ export function login() {
   setP(plain); P.out.textContent = ''; P.cwd = HOMEN; P.oldpwd = null; P.status = 0;
   const s = newSession(), r = attach(s);
   refresh();
-  setP(s.cur.act); fastfetch(); welcome();
-  const e = P.el, i = P.out.querySelector('.ff-info');
-  e.scrollTop = e.scrollHeight - e.clientHeight > i.children[3].offsetTop ? i.offsetTop : e.scrollHeight;
+  setP(s.cur.act);
+  fastfetch();
+  submit(P, 'ls', true);
+  welcome();
+  P.el.scrollTop = P.el.scrollHeight;
   if (mayFocus()) focusPane(P);
   return r;
 }

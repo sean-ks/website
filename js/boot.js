@@ -1,6 +1,6 @@
 // Starts the terminal (registers the shell's commands, opens the plain shell, logs in to tmux); imports every terminal module so browsers without modulepreload fetch them in one round.
-import { D, root, SITE, el, scr, lightq, rmq, onMQ } from './base.js';
-import { liveFetch, setP, setPlain } from './state.js';
+import { root, SITE, el, scr, lightq, onMQ } from './base.js';
+import { setP, setPlain } from './state.js';
 import { HOMEN, mountHome } from './fs.js';
 import { mountProbe, measure, viewport, themeGet, themeChanged, fontsReady } from './metrics.js';
 import { renderPrompt } from './output.js';
@@ -14,7 +14,7 @@ import { startSnow } from './snow.js';
 import { FILE_COMMANDS } from './file-commands.js';
 import { SYSTEM_COMMANDS } from './system-commands.js';
 import './bindings.js';
-import './logo.js';
+import './tree.js';
 import './novig.js';
 import './tmux-commands.js';
 import './view.js';
@@ -27,11 +27,10 @@ export function boot() {
   listen();
   startSnow();
   let rz = 0;
-  const resized = () => { if (!rz) rz = requestAnimationFrame(() => { rz = 0; viewport(); measure(); refresh(); if (liveFetch) liveFetch.res.textContent = innerWidth + 'x' + innerHeight; }); };
+  const resized = () => { if (!rz) rz = requestAnimationFrame(() => { rz = 0; viewport(); measure(); refresh(); }); };
   addEventListener('resize', resized);
   if (window.visualViewport) { visualViewport.addEventListener('resize', resized); visualViewport.addEventListener('scroll', resized); }
   onMQ(lightq, () => { if (themeGet() === 'auto') themeChanged(); });
-  onMQ(rmq, () => { if (liveFetch && liveFetch.inst) liveFetch.inst.calm(rmq.matches); });
 
   const plainWin = el('div', 'win'), plain = mkPane(HOMEN);
   setPlain(plain, plainWin);
@@ -43,8 +42,5 @@ export function boot() {
   login().then(v => done(plain, v));
   themeChanged();
   tick();
-  fontsReady.then(() => {
-    measure(); refresh();
-    if (D.fonts && D.fonts.load) D.fonts.load('400 15px "Geist Mono"', '─').catch(() => {});
-  });
+  fontsReady.then(() => { measure(); refresh(); });
 }

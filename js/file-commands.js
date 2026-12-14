@@ -92,7 +92,15 @@ export const FILE_COMMANDS = {
       if (r.err) { L("ls: cannot access '" + s + "': " + r.err); st = 2; } else (r.n.t === 'd' ? dirs : files).push({ n: r.n, name: s });
     }
     files.sort((x, y) => cmp(x.name, y.name)); dirs.sort((x, y) => cmp(x.name, y.name));
-    const show = (list, dir) => l ? long(list, h, dir) : columns(list.map(e => ({ el: ent(e.n, e.name), len: [...e.name].length })), termCols());
+    const show = (list, dir) => {
+      if (l) return long(list, h, dir);
+      if (!list.length) return;
+      // Keep filenames together when the terminal resizes or a pane splits.
+      const listing = L();
+      listing.classList.add('listing');
+      listing.style.columnWidth = Math.max(...list.map(e => [...e.name].length)) + 'ch';
+      for (const { n, name } of list) listing.append(ent(n, name));
+    };
     const run = () => {
       setP(p);
       if (files.length) show(files);

@@ -2,7 +2,7 @@
 import { snow, rmq } from './base.js';
 
 const DENSITY = 0.012, FRAME_MS = 25, MAX_DPR = 3, FONT_SCALE = 0.45, LINE_HEIGHT = 1.15, TAU = Math.PI * 2;
-const ICE = [228, 234, 246];
+const ICE = [251, 241, 199];
 const flakes = Array.from({ length: 900 }, () => ({ x: Math.random(), y: Math.random(), fall: 3 + 6.7 * Math.random(), seed: Math.random(), glyph: ".'.*"[Math.floor(Math.random() * 4)] }));
 
 export function startSnow() {

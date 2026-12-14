@@ -2,7 +2,6 @@
 import { D, el, coarse, bar, scr } from './base.js';
 import { client, plain, plainWin } from './state.js';
 import { cell, grid, GW, GH } from './metrics.js';
-import { sizeLogos, fetchBlocks } from './logo.js';
 import { drawStatus, hidePanes } from './status.js';
 import { renderPrompt } from './output.js';
 
@@ -87,8 +86,6 @@ export function refresh() {
   } else Object.assign(plain, { x: 0, y: 0, sx: GW, sy: GH });
   for (const p of ps) {
     size(p);
-    const f = fetchBlocks(p);
-    if (f.length) sizeLogos(f);
     if (p.alt) p.alt.fit();
     if (p.mode) p.mode.fit();
     p.el.scrollTop = p.alt || p.mode ? 0 : p.stick ? p.el.scrollHeight : p.st;

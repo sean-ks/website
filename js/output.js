@@ -25,7 +25,7 @@ export function cx(c, label) {
   if (m) b.dataset.fill = m[1] ? c + ' ' : c; else b.dataset.run = c;
   return b;
 }
-export function welcome() { L("Welcome! Type '", cx('help'), "' for commands, '", cx('ls'), "' to look around, or '", cx('view .'), "' to browse files."); }
+export function welcome() { L("Type '", cx('help'), "' for commands or '", cx('view .'), "' to browse files.").classList.add('hint'); }
 
 const LINK = /(https?:\/\/[^\s<>"']*[^\s<>"'.,;:!?)\]])|([\w.+-]+@[\w-]+(?:\.[\w-]+)*\.[a-z]{2,})/gi;
 function linkify(d, s) {

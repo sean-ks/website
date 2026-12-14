@@ -73,7 +73,7 @@ function onTermClickForIOSTaps(e) {
     if (!coarse.matches) focusPane(p);
     return;
   }
-  if (!selected && pe && !t.closest('a, canvas, .ff-logo')) focusPane(p);
+  if (!selected && pe && !t.closest('a')) focusPane(p);
 }
 const keepFocusAndKeyboardUp = e => e.preventDefault();
 
