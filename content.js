@@ -11,7 +11,7 @@ window.SITE = {
   host: 'sean',
   home: '/home/guest',
 
-  fetch: ['Sean Shiroma', 'Software Engineer', 'New York', 'Stony Brook University', 'Computer Science'],
+  fetch: ['Sean Shiroma', 'Quant Trader/Software Engineer', 'New York', 'Stony Brook University', 'Computer Science'],
   contacts,
 
   fs: {
