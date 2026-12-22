@@ -14,7 +14,7 @@ const HELP = [
   ['cat', ' file...', 'print files'],
   ['view', ' [dir]', 'browse files: the tree on the left, the text on the right'],
   ['tree', ' [dir]', 'show the directory tree'],
-  ['open', ' file|url', 'open resume.pdf or a link in a new tab'],
+  ['open', ' file|url', 'open a link in a new tab'],
   ['clear', '', 'clear the screen (Ctrl+L)'],
   ['fastfetch', '', 'print the system summary again'],
   ['history', '', 'list previous commands'],

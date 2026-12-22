@@ -129,6 +129,5 @@ a{color:inherit;text-decoration-line:underline;text-decoration-color:var(--dim);
 .keys button:active{background:var(--line)}
 
 .nojs{max-width:80ch;padding:var(--pad)}.nojs .pre{white-space:pre-wrap}
-.nojs img{display:block;margin:0 0 var(--lh)}
 .nojs h1{font:inherit;font-weight:700;color:var(--accent);margin:0 0 var(--lh)}
 .nojs p{margin:0 0 var(--lh)}

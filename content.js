@@ -53,16 +53,20 @@ tools       Git, Linux, GDB, QEMU, CUDA, k6, pm2
 
     'novig-stats.txt': { generated: 'novig' },
 
-    'resume.pdf': { link: 'resume_sean_shiroma.pdf' },
-
-    'picture.jpeg': { link: 'picture.jpeg', image: 'Photo of Sean Shiroma' },
-
     experience: {
+      'white-swan-predicts.txt':
+`White Swan Predicts
+Quant Trader
+
+- Trading and market making on Kalshi, Polymarket, and Novig.
+`,
+
       'lbtrading.txt':
 `Lukacsy-Bhowmik Trading
 Member / Quant Developer / Software Engineer · Stony Brook, NY
 Sep 2026 – present
 
+- Acquired by White Swan Data/Predicts.
 - Market making on Novig: https://www.lbtrading.com/stats/novig
 - Currently researching and testing strategies.
 - Used Python, Redis, pm2, EC2.
