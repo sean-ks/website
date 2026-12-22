@@ -16,11 +16,11 @@ window.SITE = {
 
   fs: {
     'about-me.txt':
-`Software engineer based in New York. Studying Computer Science at Stony Brook University.
+`Quant Trader/Software Engineer based in New York. Studying Computer Science at Stony Brook University.
 
 My work spans full-stack development, trading systems, machine learning, cryptography, systems programming, distributed systems, and storage systems.
 
-Looking for a broad range of technical work, reach out to seanks2004@gmail.com.
+If you want to reach out, contact seanks2004@gmail.com.
 `,
 
     'contact-me.txt': contacts.map(([label, , link]) => label.padEnd(10) + link.replace(/^mailto:/, '') + '\n').join(''),
@@ -54,7 +54,8 @@ tools       Git, Linux, GDB, QEMU, CUDA, k6, pm2
     'novig-stats.txt': { generated: 'novig' },
 
     experience: {
-      'white-swan-predicts.txt':
+      'full-time': {
+        'white-swan-predicts.txt':
 `White Swan Predicts
 Quant Trader
 Dec 2026 – present
@@ -62,7 +63,7 @@ Dec 2026 – present
 - Trading and market making on Kalshi, Polymarket, and Novig.
 `,
 
-      'lbtrading.txt':
+        'lbtrading.txt':
 `Lukacsy-Bhowmik Trading
 Member / Quant Developer / Software Engineer · Stony Brook, NY
 Sep 2026 – Dec 2026
@@ -74,8 +75,10 @@ Sep 2026 – Dec 2026
 
 Trading stats: cat ~/novig-stats.txt
 `,
+      },
 
-      'citi.txt':
+      internships: {
+        'citi.txt':
 `Citi
 Technology Application Development Intern · New York, NY
 Jun 2026 – Aug 2026
@@ -84,7 +87,7 @@ Jun 2026 – Aug 2026
 - Used Java, Kafka, Flink, OpenTelemetry, Prometheus, Grafana, OpenShift/K8s.
 `,
 
-      'src.txt':
+        'src.txt':
 `SRC Inc.
 Software Engineer Intern · Syracuse, NY (remote)
 Feb 2026 – May 2026
@@ -93,7 +96,18 @@ Feb 2026 – May 2026
 - Used Python, C++, InfluxDB.
 `,
 
-      'fsl.txt':
+        'broadridge.txt':
+`Broadridge Financial Solutions
+Software Engineer Intern · New York, NY
+Jun 2025 – Aug 2025
+
+- Implemented and integrated a disaster recovery database for a major bank's financial data platform.
+- Used Java, Oracle 19c, Spring, Snowflake.
+`,
+      },
+
+      research: {
+        'fsl.txt':
 `File Systems & Storage Lab, Stony Brook University
 Research Fellow · Stony Brook, NY
 Aug 2025 – present
@@ -102,15 +116,7 @@ Aug 2025 – present
 - Currently working on Approximate SNARKs for Verifiable ML.
 - Used Python, C++, gRPC, SQLite, MP-SPDZ.
 `,
-
-      'broadridge.txt':
-`Broadridge Financial Solutions
-Software Engineer Intern · New York, NY
-Jun 2025 – Aug 2025
-
-- Implemented and integrated a disaster recovery database for a major bank's financial data platform.
-- Used Java, Oracle 19c, Spring, Snowflake.
-`,
+      },
     },
 
     projects: {
