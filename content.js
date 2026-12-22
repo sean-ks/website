@@ -57,6 +57,7 @@ tools       Git, Linux, GDB, QEMU, CUDA, k6, pm2
       'white-swan-predicts.txt':
 `White Swan Predicts
 Quant Trader
+Dec 2026 – present
 
 - Trading and market making on Kalshi, Polymarket, and Novig.
 `,
@@ -64,11 +65,11 @@ Quant Trader
       'lbtrading.txt':
 `Lukacsy-Bhowmik Trading
 Member / Quant Developer / Software Engineer · Stony Brook, NY
-Sep 2026 – present
+Sep 2026 – Dec 2026
 
 - Acquired by White Swan Data/Predicts.
 - Market making on Novig: https://www.lbtrading.com/stats/novig
-- Currently researching and testing strategies.
+- Researched and tested strategies.
 - Used Python, Redis, pm2, EC2.
 
 Trading stats: cat ~/novig-stats.txt
